@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { ExternalLink, FolderGit2, Star, Sparkles } from 'lucide-react';
+import { ExternalLink, FolderGit2, Star, Sparkles, Lock } from 'lucide-react';
 import { GithubIcon } from '@/components/Icons';
 import ElectricBorder from '@/components/reactbits/ElectricBorder';
 import type { Project } from '@prisma/client';
@@ -100,7 +100,7 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                         <span>Ver Demo</span>
                       </a>
                     )}
-                    {project.repoUrl && project.repoUrl !== '#' && (
+                    {project.repoUrl && project.repoUrl !== '#' ? (
                       <a
                         href={project.repoUrl}
                         target="_blank"
@@ -110,6 +110,11 @@ export default function ProjectsSection({ projects }: ProjectsSectionProps) {
                         <GithubIcon className="w-3.5 h-3.5" />
                         <span>Repositorio</span>
                       </a>
+                    ) : (
+                      <span className="flex items-center gap-1 text-[11px] text-slate-500 font-mono bg-slate-950/60 px-2 py-1 rounded border border-slate-800">
+                        <Lock className="w-3 h-3 text-slate-500" />
+                        <span>Repositorio Privado</span>
+                      </span>
                     )}
                   </div>
                 </div>

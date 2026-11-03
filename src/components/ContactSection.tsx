@@ -89,8 +89,8 @@ export default function ContactSection({ profile }: ContactSectionProps) {
                 </div>
                 <div>
                   <span className="text-[11px] text-slate-500 block uppercase font-mono">Email oficial</span>
-                  <a href={`mailto:${profile?.email || 'emmanuel.dev@example.com'}`} className="hover:text-cyan-400 transition-colors">
-                    {profile?.email || 'emmanuel.dev@example.com'}
+                  <a href={`mailto:${profile?.email || 'emmanuelarchi30@gmail.com'}`} className="hover:text-cyan-400 transition-colors">
+                    {profile?.email || 'emmanuelarchi30@gmail.com'}
                   </a>
                 </div>
               </div>
