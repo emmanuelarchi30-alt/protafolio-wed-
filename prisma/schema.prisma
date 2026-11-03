@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Profile {
+  id               String   @id @default(uuid())
+  name             String
+  title            String
+  headline         String?
+  bio              String   @db.Text
+  email            String
+  phone            String?
+  location         String
+  avatarUrl        String?
+  resumeUrl        String?
+  githubUrl        String?
+  linkedinUrl      String?
+  twitterUrl       String?
+  availableForHire Boolean  @default(true)
+  yearsExperience  Int      @default(3)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("profiles")
+}
+
+model Project {
+  id              String   @id @default(uuid())
+  title           String
+  slug            String   @unique
+  description     String   @db.Text
+  longDescription String?  @db.Text
+  coverImage      String?
+  tags            String[]
+  demoUrl         String?
+  repoUrl         String?
+  featured        Boolean  @default(false)
+  order           Int      @default(0)
+  status          String   @default("completed")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@map("projects")
+}
+
+model Skill {
+  id        String   @id @default(uuid())
+  name      String
+  category  String
+  level     Int      @default(85)
+  icon      String?
+  featured  Boolean  @default(false)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("skills")
+}
+
+model Education {
+  id           String   @id @default(uuid())
+  institution  String
+  degree       String
+  fieldOfStudy String
+  startDate    String
+  endDate      String?
+  current      Boolean  @default(false)
+  description  String?  @db.Text
+  order        Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("education")
+}
+
+model Conversation {
+  id           String    @id @default(uuid())
+  visitorId    String
+  consentGiven Boolean   @default(true)
+  title        String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  messages     Message[]
+
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String       @db.Text
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+  @@map("messages")
+}
+
+model Contact {
+  id        String   @id @default(uuid())
+  name      String
+  email     String
+  subject   String?
+  message   String   @db.Text
+  consent   Boolean  @default(true)
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@map("contacts")
+}
