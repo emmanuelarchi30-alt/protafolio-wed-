@@ -16,7 +16,7 @@ export default function EmmanuelAIChat() {
       id: 'welcome',
       role: 'assistant',
       content:
-        '¡Hola! Soy Emmanuel AI, el asistente inteligente conectado a la base de datos de Emmanuel en Supabase. Puedo responder tus preguntas sobre sus proyectos, stack tecnológico, experiencia y formación académica. ¿En qué te puedo ayudar hoy?',
+        '¡Hola! Soy Archie, el asistente de inteligencia artificial oficial de Emmanuel. Consulto en tiempo real su base de datos en Supabase para responder sobre sus proyectos, stack tecnológico, experiencia y formación con información 100% verídica. ¿En qué te puedo ayudar hoy?',
     },
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -95,7 +95,7 @@ export default function EmmanuelAIChat() {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        throw new Error(data.error || 'Error al conectar con Emmanuel AI');
+        throw new Error(data.error || 'Error al conectar con Archie AI');
       }
 
       const assistantMessage: MessageItem = {
@@ -107,7 +107,16 @@ export default function EmmanuelAIChat() {
       setMessages((prev) => [...prev, assistantMessage]);
     } catch (err: any) {
       console.error('Chat error:', err);
-      setErrorMsg(err.message || 'Error de comunicación con el servicio de IA.');
+      const isNetwork =
+        err?.name === 'TypeError' ||
+        err?.message?.includes('fetch') ||
+        err?.message?.includes('NetworkError');
+
+      setErrorMsg(
+        isNetwork
+          ? 'Error de conexión con el servidor. Asegúrate de estar navegando en http://localhost:3001 y vuelve a intentarlo.'
+          : (err.message || 'Error de comunicación con el servicio de IA.')
+      );
     } finally {
       setLoading(false);
     }
@@ -118,24 +127,24 @@ export default function EmmanuelAIChat() {
       {
         id: 'welcome_reset',
         role: 'assistant',
-        content: 'Conversación reiniciada. ¿Qué otra duda tienes sobre el perfil de Emmanuel?',
+        content: 'Conversación reiniciada. ¿Qué otra duda tienes sobre el perfil o proyectos de Emmanuel?',
       },
     ]);
     setErrorMsg(null);
   };
 
   return (
-    <section id="emmanuel-ai" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto z-10">
+    <section id="archie-ai" className="relative py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto z-10">
       <div className="text-center mb-10">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono mb-3">
           <Bot className="w-3.5 h-3.5 animate-pulse" />
           <span>SISTEMA DE ASISTENCIA INTELIGENTE GROUNDED</span>
         </div>
         <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
-          Emmanuel AI
+          Archie AI
         </h2>
         <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
-          Asistente cognitivo con acceso en tiempo real a la base de datos PostgreSQL de Supabase. Información verificada, cero alucinaciones y guardrails de seguridad activos.
+          Asistente cognitivo con acceso en tiempo real a la base de datos PostgreSQL de Supabase. Información verificada de Emmanuel, cero alucinaciones y guardrails de seguridad activos.
         </p>
       </div>
 
@@ -305,7 +314,7 @@ export default function EmmanuelAIChat() {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Pregúntale a Emmanuel AI sobre proyectos, stack o experiencia..."
+                placeholder="Pregúntale a Archie sobre los proyectos, stack o experiencia de Emmanuel..."
                 disabled={loading}
                 className="flex-1 bg-slate-950/80 border border-slate-700/80 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 transition-colors disabled:opacity-50"
               />

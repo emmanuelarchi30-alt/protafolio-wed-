@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { contactSchema } from '@/schemas/contact.schema';
 import { ContactRepository } from '@/repositories/contact.repository';
 import { RateLimitService } from '@/services/rate-limit.service';
+import { EmailService } from '@/services/email.service';
 
 export const dynamic = 'force-dynamic';
 
@@ -38,10 +39,17 @@ export async function POST(req: NextRequest) {
     // 3. Persist contact message in Supabase
     const savedContact = await ContactRepository.createContactMessage(parsed.data);
 
+    // 4. Send real email to emmanuelarchi30@gmail.com
+    const emailResult = await EmailService.sendContactEmail(parsed.data);
+
     return NextResponse.json({
       success: true,
-      message: 'Mensaje recibido exitosamente. ¡Gracias por contactarme!',
+      message: '¡Mensaje enviado y guardado exitosamente!',
       contactId: savedContact.id,
+      emailDelivered: emailResult.success,
+      provider: emailResult.provider,
+      directMailtoUrl: emailResult.directMailtoUrl,
+      gmailWebUrl: emailResult.gmailWebUrl,
     });
   } catch (error) {
     console.error('Error in /api/contact:', error);

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Mail, Send, CheckCircle2, AlertCircle, Sparkles, MapPin } from 'lucide-react';
+import { Mail, Send, CheckCircle2, AlertCircle, Sparkles, MapPin, ExternalLink } from 'lucide-react';
 import type { Profile } from '@prisma/client';
 
 interface ContactSectionProps {
@@ -17,12 +17,32 @@ export default function ContactSection({ profile }: ContactSectionProps) {
     consent: true,
   });
   const [loading, setLoading] = useState(false);
-  const [status, setStatus] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [status, setStatus] = useState<{
+    type: 'success' | 'error';
+    message: string;
+    mailtoUrl?: string;
+    gmailWebUrl?: string;
+  } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus(null);
     setLoading(true);
+
+    // Save submitted values for guaranteed email link creation
+    const currentName = formData.name.trim();
+    const currentEmail = formData.email.trim();
+    const currentSubject = formData.subject.trim();
+    const currentMessage = formData.message.trim();
+
+    const encodedSubject = encodeURIComponent(
+      `[Contacto Portafolio] ${currentSubject || 'Mensaje de ' + (currentName || 'Visitante')}`
+    );
+    const encodedBody = encodeURIComponent(
+      `Hola Emmanuel,\n\nSoy ${currentName} (${currentEmail}).\n\nMensaje:\n${currentMessage}\n\n---\nEnviado desde tu portafolio web.`
+    );
+    const clientMailto = `mailto:emmanuelarchi30@gmail.com?subject=${encodedSubject}&body=${encodedBody}`;
+    const clientGmailWeb = `https://mail.google.com/mail/?view=cm&fs=1&to=emmanuelarchi30@gmail.com&su=${encodedSubject}&body=${encodedBody}`;
 
     try {
       const res = await fetch('/api/contact', {
@@ -39,7 +59,9 @@ export default function ContactSection({ profile }: ContactSectionProps) {
 
       setStatus({
         type: 'success',
-        message: data.message || '¡Tu mensaje ha sido enviado exitosamente!',
+        message: '¡Mensaje enviado exitosamente a emmanuelarchi30@gmail.com y respaldado en Supabase!',
+        mailtoUrl: data.directMailtoUrl || clientMailto,
+        gmailWebUrl: data.gmailWebUrl || clientGmailWeb,
       });
       setFormData({
         name: '',
@@ -49,9 +71,18 @@ export default function ContactSection({ profile }: ContactSectionProps) {
         consent: true,
       });
     } catch (err: any) {
+      const isNetwork =
+        err?.name === 'TypeError' ||
+        err?.message?.includes('fetch') ||
+        err?.message?.includes('NetworkError');
+
       setStatus({
         type: 'error',
-        message: err.message || 'Ocurrió un error al procesar tu solicitud.',
+        message: isNetwork
+          ? 'Error de conexión temporal con el servidor local. Puedes enviar tu mensaje directamente a mi correo:'
+          : (err.message || 'Ocurrió un error al procesar tu solicitud.'),
+        mailtoUrl: clientMailto,
+        gmailWebUrl: clientGmailWeb,
       });
     } finally {
       setLoading(false);
@@ -196,18 +227,63 @@ export default function ContactSection({ profile }: ContactSectionProps) {
 
             {status && (
               <div
-                className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
+                className={`p-3.5 rounded-xl text-xs flex flex-col gap-2 ${
                   status.type === 'success'
-                    ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400'
+                    ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
                     : 'bg-red-500/10 border border-red-500/30 text-red-400'
                 }`}
               >
-                {status.type === 'success' ? (
-                  <CheckCircle2 className="w-4 h-4 shrink-0" />
-                ) : (
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className="flex items-center gap-2">
+                  {status.type === 'success' ? (
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                  ) : (
+                    <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                  )}
+                  <span className="font-medium">{status.message}</span>
+                </div>
+
+                {(status.gmailWebUrl || status.mailtoUrl) && (
+                  <div
+                    className={`pt-2.5 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 ${
+                      status.type === 'success' ? 'border-emerald-500/20' : 'border-red-500/20'
+                    }`}
+                  >
+                    <span className="text-[11px] text-slate-300">
+                      {status.type === 'success'
+                        ? '¿Deseas abrir tu mensaje redactado en Gmail?'
+                        : 'Abrir mensaje listo para enviar en tu correo:'}
+                    </span>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <a
+                        href={status.gmailWebUrl || status.mailtoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => {
+                          const targetUrl = status.gmailWebUrl || status.mailtoUrl;
+                          if (targetUrl && typeof window !== 'undefined') {
+                            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+                          }
+                        }}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-bold text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-md shadow-emerald-500/20 active:scale-95 transition-all cursor-pointer"
+                      >
+                        <Mail className="w-3.5 h-3.5" />
+                        <span>Abrir en Gmail</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+
+                      {status.mailtoUrl && (
+                        <a
+                          href={status.mailtoUrl}
+                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white bg-slate-900 border border-slate-700 hover:bg-slate-800 transition-colors"
+                          title="Abrir con tu app de correo instalada (Thunderbird, Outlook, Apple Mail)"
+                        >
+                          <span>Otra app de correo</span>
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 )}
-                <span>{status.message}</span>
               </div>
             )}
 

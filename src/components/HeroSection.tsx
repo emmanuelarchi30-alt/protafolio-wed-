@@ -16,7 +16,7 @@ export default function HeroSection({ profile }: HeroSectionProps) {
   const folderItems = [
     { label: '⚡ TypeScript & Next.js 16', value: 'stack-ts' },
     { label: '🐘 PostgreSQL & Supabase', value: 'stack-pg' },
-    { label: '🤖 Emmanuel AI Cognitivo', value: 'stack-ai' },
+    { label: '🤖 Archie AI Asistente', value: 'stack-ai' },
     { label: '📐 Clean Architecture & Prisma', value: 'stack-arch' },
     { label: '🎨 WebGL & React Bits', value: 'stack-webgl' },
   ];
@@ -79,11 +79,11 @@ export default function HeroSection({ profile }: HeroSectionProps) {
         {/* Call to action buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
           <a
-            href="#emmanuel-ai"
+            href="#archie-ai"
             className="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 text-white font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:brightness-110 active:scale-95 transition-all"
           >
             <Bot className="w-4 h-4 text-white animate-bounce" />
-            <span>Consultar con Emmanuel AI</span>
+            <span>Consultar con Archie AI</span>
             <ArrowRight className="w-4 h-4 text-white/80" />
           </a>
 

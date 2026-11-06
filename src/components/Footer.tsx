@@ -38,7 +38,7 @@ export default function Footer({ profile }: FooterProps) {
           </span>
           <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-full border border-slate-800">
             <Bot className="w-3.5 h-3.5 text-indigo-400" />
-            <span>Emmanuel AI Grounded</span>
+            <span>Archie AI Grounded</span>
           </span>
           <span className="flex items-center gap-1.5 bg-slate-900 px-3 py-1.5 rounded-full border border-slate-800">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />

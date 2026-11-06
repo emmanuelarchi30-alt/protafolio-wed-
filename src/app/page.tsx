@@ -8,7 +8,6 @@ import EducationSection from '@/components/EducationSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import Topography from '@/components/reactbits/Topography';
-import GradualBlur from '@/components/reactbits/GradualBlur';
 import { PortfolioService } from '@/services/portfolio.service';
 
 export const revalidate = 60; // ISR cache revalidation every minute
@@ -38,24 +37,6 @@ export default async function Home() {
           clickEffect="pulse"
         />
       </div>
-
-      {/* Edge smoothing: GradualBlur from React Bits */}
-      <GradualBlur
-        position="top"
-        height="5rem"
-        strength={1.5}
-        layers={6}
-        tint="rgba(2, 6, 23, 0.6)"
-        zIndex={40}
-      />
-      <GradualBlur
-        position="bottom"
-        height="6rem"
-        strength={2}
-        layers={8}
-        tint="rgba(2, 6, 23, 0.7)"
-        zIndex={40}
-      />
 
       {/* Main Content Layout */}
       <div className="relative z-10 flex flex-col min-h-screen">

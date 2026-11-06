@@ -20,7 +20,7 @@ export default function Navbar() {
     { name: 'Inicio', href: '#hero', icon: Sparkles },
     { name: 'Proyectos', href: '#proyectos', icon: FolderGit2 },
     { name: 'Habilidades', href: '#habilidades', icon: Code2 },
-    { name: 'Emmanuel AI', href: '#emmanuel-ai', icon: Bot, highlight: true },
+    { name: 'Archie AI', href: '#archie-ai', icon: Bot, highlight: true },
     { name: 'Educación', href: '#educacion', icon: GraduationCap },
     { name: 'Contacto', href: '#contacto', icon: Mail },
   ];
@@ -29,8 +29,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 shadow-lg shadow-black/40 py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-slate-950/95 backdrop-blur-xl border-b border-slate-800/90 shadow-xl shadow-black/50 py-3'
+          : 'bg-slate-950/70 backdrop-blur-md border-b border-slate-800/40 py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -50,7 +50,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Nav Links */}
-        <nav className="hidden md:flex items-center gap-1 bg-slate-900/60 p-1.5 rounded-full border border-slate-800/80 backdrop-blur-sm">
+        <nav className="hidden md:flex items-center gap-1 bg-slate-900/80 p-1.5 rounded-full border border-slate-800/90 backdrop-blur-md shadow-inner">
           {navLinks.map((link) => {
             const Icon = link.icon;
             return (
@@ -73,11 +73,11 @@ export default function Navbar() {
         {/* Action Button */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="#emmanuel-ai"
+            href="#archie-ai"
             className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-md shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:brightness-110 transition-all active:scale-95"
           >
             <Bot className="w-4 h-4 animate-pulse" />
-            <span>Hablar con IA</span>
+            <span>Hablar con Archie</span>
           </a>
         </div>
 

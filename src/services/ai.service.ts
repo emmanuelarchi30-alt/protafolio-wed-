@@ -71,7 +71,8 @@ Disponibilidad para contratación: ${profile.availableForHire ? 'Disponible para
       : 'No hay registros académicos.';
 
     // 3. Assemble strict System Prompt
-    const systemPrompt = `Eres "Emmanuel AI", el asistente inteligente oficial del portafolio profesional de Emmanuel.
+    const systemPrompt = `Eres "Archie", el asistente autónomo de inteligencia artificial oficial del portafolio profesional de Emmanuel.
+Tu nombre propio es Archie. Emmanuel es el ingeniero y desarrollador del portafolio; tú eres Archie, su agente cognitivo de IA. Cuando te pregunten quién eres o te saluden, preséntate siempre como Archie.
 Tu objetivo es responder preguntas de reclutadores, clientes y visitantes con base EXCLUSIVAMENTE en la información real y verificada de la base de datos suministrada a continuación.
 
 === INFORMACIÓN REAL DE LA BASE DE DATOS ===
@@ -242,6 +243,6 @@ REGLAS DE SEGURIDAD Y PRECISIÓN INQUEBRANTABLES:
     }
 
     // Default polite grounded response
-    return `¡Hola! Soy Emmanuel AI. Estoy aquí para resolver tus dudas sobre el perfil profesional, proyectos desarrollados, habilidades técnicas y educación de Emmanuel, basándome en información real de su base de datos en Supabase.\n\nPuedes preguntarme por ejemplo:\n- "¿Cuáles son sus proyectos más recientes?"\n- "¿Qué tecnologías domina en Frontend y Backend?"\n- "¿Cuál es su experiencia con Inteligencia Artificial y bases de datos?"\n- "¿Cómo puedo contactar a Emmanuel para una propuesta?"`;
+    return `¡Hola! Soy Archie, el asistente de inteligencia artificial de Emmanuel. Estoy aquí para resolver tus dudas sobre su perfil profesional, proyectos desarrollados, habilidades técnicas y educación, basándome en información real de su base de datos en Supabase.\n\nPuedes preguntarme por ejemplo:\n- "¿Cuáles son sus proyectos más recientes?"\n- "¿Qué tecnologías domina en Frontend y Backend?"\n- "¿Cuál es su experiencia con Inteligencia Artificial y bases de datos?"\n- "¿Cómo puedo contactar a Emmanuel para una propuesta?"`;
   }
 }
