@@ -59,6 +59,19 @@ async function main() {
   await prisma.project.deleteMany();
   const projectsData = [
     {
+      title: 'coSpace - Gestión de Coworking & Espacios Colaborativos',
+      slug: 'cospace-aws',
+      description: 'Plataforma SaaS para administración y reserva de espacios de coworking en tiempo real, desplegada en infraestructura cloud de AWS.',
+      longDescription: 'Sistema integral de gestión de espacios colaborativos y oficinas compartidas desplegado en Amazon Web Services (AWS). Cuenta con reserva de salas en tiempo real, gestión de membresías, panel de control administrativo y arquitectura cloud de alta disponibilidad.',
+      coverImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop',
+      tags: ['AWS', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+      demoUrl: 'https://cospace.archi.coderhivex.com',
+      repoUrl: 'https://github.com/emmanuelarchi30-alt/coSpace.git',
+      featured: true,
+      order: 1,
+      status: 'completed'
+    },
+    {
       title: 'Omega Complex - Plataforma Deportiva & Reservas',
       slug: 'omega-complex',
       description: 'Plataforma integral de gestión deportiva, reservas en tiempo real multi-zona, control de acceso por código QR y pagos automatizados con Stripe.',
@@ -68,7 +81,7 @@ async function main() {
       demoUrl: 'https://omegacomplex.coderhivex.com/servicios',
       repoUrl: 'https://github.com/LaoraSad/omegaComplex.git',
       featured: true,
-      order: 1,
+      order: 2,
       status: 'completed'
     },
     {
@@ -81,7 +94,7 @@ async function main() {
       demoUrl: 'https://wareflow-app-beige.vercel.app',
       repoUrl: 'https://github.com/emmanuelarchi30-alt/wareflow.git',
       featured: true,
-      order: 2,
+      order: 3,
       status: 'completed'
     },
     {
@@ -94,7 +107,7 @@ async function main() {
       demoUrl: 'https://plum-debi-9.tiiny.site/',
       repoUrl: null,
       featured: true,
-      order: 3,
+      order: 4,
       status: 'completed'
     }
   ];

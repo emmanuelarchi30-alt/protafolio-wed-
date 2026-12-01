@@ -57,27 +57,7 @@ export class EmailService {
     const mailtoUrl = this.generateMailtoUrl(payload);
     const gmailWebUrl = this.generateGmailWebUrl(payload);
 
-    // 1. Check if Gmail / SMTP credentials are configured in environment
-    const emailUser = process.env.EMAIL_USER || process.env.SMTP_USER || this.targetEmail;
-    const emailPass = process.env.EMAIL_PASS || process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
-
-    if (emailPass && emailPass.trim().length > 0) {
-      try {
-        const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
-        const smtpPort = parseInt(process.env.SMTP_PORT || '465', 10);
-        const isSecure = smtpPort === 465;
-
-        const transporter = nodemailer.createTransport({
-          host: smtpHost,
-          port: smtpPort,
-          secure: isSecure,
-          auth: {
-            user: emailUser,
-            pass: emailPass,
-          },
-        });
-
-        const htmlContent = `
+    const htmlContent = `
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -127,23 +107,77 @@ export class EmailService {
 
       <div style="text-align: center; margin-top: 24px;">
         <a href="mailto:${email}?subject=Re:%20${encodeURIComponent(subject || 'Tu mensaje en mi portafolio')}" class="button">
-          Responder a ${name}
+          Responder a ${name} (${email})
         </a>
       </div>
     </div>
     <div class="footer">
-      Este correo fue enviado de forma automática desde el formulario de tu portafolio oficial.
+      Este correo fue enviado desde el formulario de contacto de tu portafolio oficial.
     </div>
   </div>
 </body>
 </html>`;
 
+    // 1. Try Resend if RESEND_API_KEY is configured (eliminates "yo" in Gmail inbox)
+    const resendApiKey = process.env.RESEND_API_KEY;
+    if (resendApiKey && resendApiKey.trim().length > 0) {
+      try {
+        const resendRes = await fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${resendApiKey.trim()}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            from: `${name} <onboarding@resend.dev>`,
+            to: [this.targetEmail],
+            reply_to: email,
+            subject: `[Portafolio] ${name} (${email}): ${subject || 'Nuevo mensaje'}`,
+            html: htmlContent,
+          }),
+        });
+
+        if (resendRes.ok) {
+          const resendData = await resendRes.json();
+          console.log('✅ Email sent via Resend API (No "yo" in Gmail):', resendData);
+          return {
+            success: true,
+            messageId: resendData.id,
+            provider: 'resend-api',
+            directMailtoUrl: mailtoUrl,
+            gmailWebUrl,
+          };
+        } else {
+          const errText = await resendRes.text();
+          console.warn('⚠️ Resend returned error, falling back to Gmail SMTP:', errText);
+        }
+      } catch (resendErr) {
+        console.warn('⚠️ Resend fetch failed, falling back to Gmail SMTP:', resendErr);
+      }
+    }
+
+    // 2. Fallback to Gmail SMTP via Nodemailer
+    const emailUser = process.env.EMAIL_USER || process.env.SMTP_USER || this.targetEmail;
+    const emailPass = process.env.EMAIL_PASS || process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
+
+    if (emailPass && emailPass.trim().length > 0) {
+      try {
+        const cleanPass = emailPass.replace(/\s+/g, '');
+
+        const transporter = nodemailer.createTransport({
+          service: 'gmail',
+          auth: {
+            user: emailUser,
+            pass: cleanPass,
+          },
+        });
+
         const mailOptions = {
-          from: `"Portafolio de Emmanuel" <${emailUser}>`,
+          from: `"${name} (vía Portafolio)" <${emailUser}>`,
           to: this.targetEmail,
-          replyTo: email,
-          subject: finalSubject,
-          text: `Nuevo mensaje de contacto de: ${name} (${email})\n\nAsunto: ${subject || 'Sin asunto'}\n\nMensaje:\n${message}`,
+          replyTo: `"${name}" <${email}>`,
+          subject: `[Mensaje de ${name}] - ${subject || 'Contacto Portafolio'}`,
+          text: `Nuevo mensaje de contacto recibido en tu portafolio:\n\nRemitente: ${name}\nCorreo del remitente: ${email}\nAsunto: ${subject || 'Sin asunto'}\n\nMensaje:\n${message}\n\nPara responder a ${name}, pulsa "Responder" en Gmail o escribe directamente a ${email}.`,
           html: htmlContent,
         };
 
@@ -163,10 +197,10 @@ export class EmailService {
     }
 
     // 2. Fallback notification:
-    // Even if the user hasn't added the Gmail App Password yet in .env,
-    // we return the mailtoUrl and gmailWebUrl so the UI allows immediate opening in Gmail/Outlook
+    // When EMAIL_PASS is not configured in .env, return success: false
+    // so the client automatically opens Gmail compose for guaranteed delivery
     return {
-      success: true,
+      success: false,
       provider: 'supabase-db-record',
       directMailtoUrl: mailtoUrl,
       gmailWebUrl,

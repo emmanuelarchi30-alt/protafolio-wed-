@@ -36,16 +36,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. Persist contact message in Supabase
-    const savedContact = await ContactRepository.createContactMessage(parsed.data);
+    // 3. Persist contact message in Supabase (non-blocking if database is sleeping)
+    let savedContactId: string | null = null;
+    try {
+      const savedContact = await ContactRepository.createContactMessage(parsed.data);
+      savedContactId = savedContact.id;
+    } catch (dbError) {
+      console.warn('⚠️ Supabase database unreachable, proceeding directly with email delivery:', dbError);
+    }
 
     // 4. Send real email to emmanuelarchi30@gmail.com
     const emailResult = await EmailService.sendContactEmail(parsed.data);
 
     return NextResponse.json({
       success: true,
-      message: '¡Mensaje enviado y guardado exitosamente!',
-      contactId: savedContact.id,
+      message: emailResult.success
+        ? '¡Mensaje entregado exitosamente a emmanuelarchi30@gmail.com!'
+        : '¡Mensaje registrado exitosamente!',
+      contactId: savedContactId,
       emailDelivered: emailResult.success,
       provider: emailResult.provider,
       directMailtoUrl: emailResult.directMailtoUrl,

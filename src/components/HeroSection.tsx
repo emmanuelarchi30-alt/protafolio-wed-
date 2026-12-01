@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { Bot, ArrowRight, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '@/components/Icons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '@/components/Icons';
 import ParticleText from '@/components/reactbits/ParticleText';
 import FolderFloat from '@/components/reactbits/FolderFloat';
 import type { Profile } from '@prisma/client';
@@ -117,6 +117,19 @@ export default function HeroSection({ profile }: HeroSectionProps) {
               <LinkedinIcon className="w-4 h-4" />
             </a>
           )}
+
+          {/* WhatsApp Direct Link */}
+          <a
+            href="https://wa.me/573233420309?text=Hola%20Emmanuel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-3.5 py-3 rounded-xl bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-400 hover:text-emerald-300 border border-emerald-500/40 hover:border-emerald-400 transition-all shadow-lg shadow-emerald-500/10 group active:scale-95"
+            aria-label="WhatsApp"
+            title="Escribir por WhatsApp (+57 323 342 0309)"
+          >
+            <WhatsAppIcon className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
+            <span className="text-xs font-semibold">WhatsApp</span>
+          </a>
         </div>
 
         {/* React Bits Component: FolderFloat for "Mis Archivos & Notas" */}

@@ -59,6 +59,22 @@ export class PortfolioService {
 
     const fallbackProjects: Project[] = [
       {
+        id: 'proj-0',
+        title: 'coSpace - Gestión de Coworking & Espacios Colaborativos',
+        slug: 'cospace-aws',
+        description: 'Plataforma SaaS para administración y reserva de espacios de coworking en tiempo real, desplegada en infraestructura cloud de AWS.',
+        longDescription: 'Sistema integral de gestión de espacios colaborativos y oficinas compartidas desplegado en Amazon Web Services (AWS). Cuenta con reserva de salas en tiempo real, gestión de membresías, panel de control administrativo y arquitectura cloud de alta disponibilidad.',
+        coverImage: 'https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1200&auto=format&fit=crop',
+        tags: ['AWS', 'Next.js', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+        demoUrl: 'https://cospace.archi.coderhivex.com',
+        repoUrl: 'https://github.com/emmanuelarchi30-alt/coSpace.git',
+        featured: true,
+        order: 1,
+        status: 'completed',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
         id: 'proj-1',
         title: 'Omega Complex - Plataforma Deportiva & Reservas',
         slug: 'omega-complex',
@@ -69,7 +85,7 @@ export class PortfolioService {
         demoUrl: 'https://omegacomplex.coderhivex.com/servicios',
         repoUrl: 'https://github.com/LaoraSad/omegaComplex.git',
         featured: true,
-        order: 1,
+        order: 2,
         status: 'completed',
         createdAt: new Date(),
         updatedAt: new Date(),

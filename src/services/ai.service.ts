@@ -231,9 +231,9 @@ REGLAS DE SEGURIDAD Y PRECISIÓN INQUEBRANTABLES:
     }
 
     // Contact & hire query
-    if (q.includes('contacto') || q.includes('correo') || q.includes('email') || q.includes('contratar') || q.includes('disponible') || q.includes('hire') || q.includes('redes') || q.includes('github') || q.includes('linkedin')) {
+    if (q.includes('contacto') || q.includes('correo') || q.includes('email') || q.includes('whatsapp') || q.includes('telefono') || q.includes('celular') || q.includes('contratar') || q.includes('disponible') || q.includes('hire') || q.includes('redes') || q.includes('github') || q.includes('linkedin')) {
       const p = data.profile;
-      return `Puedes ponerte en contacto directo con Emmanuel:\n\n• **Email**: ${p?.email || 'emmanuelarchi30@gmail.com'}\n• **Ubicación**: ${p?.location || 'Medellín, Colombia (Disponible Remoto)'}\n• **Estado**: ${p?.availableForHire ? 'Actualmente disponible para nuevas oportunidades y proyectos' : 'No disponible en este momento'}\n• **GitHub**: [github.com/emmanuelarchi30-alt](${p?.githubUrl || 'https://github.com/emmanuelarchi30-alt'})\n• **LinkedIn**: [linkedin.com](${p?.linkedinUrl || 'https://linkedin.com'})\n\nTambién puedes utilizar el formulario de contacto al final de esta página.`;
+      return `Puedes ponerte en contacto directo con Emmanuel:\n\n• **Email**: ${p?.email || 'emmanuelarchi30@gmail.com'}\n• **WhatsApp Directo**: [+57 323 342 0309](https://wa.me/573233420309)\n• **Ubicación**: ${p?.location || 'Medellín, Colombia (Disponible Remoto)'}\n• **Estado**: ${p?.availableForHire ? 'Actualmente disponible para nuevas oportunidades y proyectos' : 'No disponible en este momento'}\n• **GitHub**: [github.com/emmanuelarchi30-alt](${p?.githubUrl || 'https://github.com/emmanuelarchi30-alt'})\n• **LinkedIn**: [linkedin.com](${p?.linkedinUrl || 'https://linkedin.com'})\n\nTambién puedes utilizar el formulario de contacto al final de esta página.`;
     }
 
     // Experience / bio query

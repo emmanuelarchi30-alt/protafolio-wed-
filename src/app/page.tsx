@@ -8,6 +8,7 @@ import EducationSection from '@/components/EducationSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import Topography from '@/components/reactbits/Topography';
+import { WhatsAppIcon } from '@/components/Icons';
 import { PortfolioService } from '@/services/portfolio.service';
 
 export const revalidate = 60; // ISR cache revalidation every minute
@@ -53,6 +54,18 @@ export default async function Home() {
 
         <Footer profile={profile} />
       </div>
+
+      {/* Floating WhatsApp Action Button */}
+      <a
+        href="https://wa.me/573233420309?text=Hola%20Emmanuel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte."
+        target="_blank"
+        rel="noopener noreferrer"
+        className="fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-4 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs shadow-2xl shadow-emerald-500/40 hover:scale-105 active:scale-95 transition-all group border border-emerald-300/30"
+        aria-label="Escribir por WhatsApp"
+      >
+        <WhatsAppIcon className="w-5 h-5 text-slate-950 group-hover:scale-110 transition-transform" />
+        <span className="hidden sm:inline">WhatsApp</span>
+      </a>
     </div>
   );
 }

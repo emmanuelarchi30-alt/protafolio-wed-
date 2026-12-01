@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { Mail, Send, CheckCircle2, AlertCircle, Sparkles, MapPin, ExternalLink } from 'lucide-react';
+import { WhatsAppIcon } from '@/components/Icons';
 import type { Profile } from '@prisma/client';
 
 interface ContactSectionProps {
@@ -57,12 +58,23 @@ export default function ContactSection({ profile }: ContactSectionProps) {
         throw new Error(data.error || 'Error al enviar el mensaje');
       }
 
+      const targetGmail = data.gmailWebUrl || clientGmailWeb;
+      const targetMailto = data.directMailtoUrl || clientMailto;
+
       setStatus({
         type: 'success',
-        message: '¡Mensaje enviado exitosamente a emmanuelarchi30@gmail.com y respaldado en Supabase!',
-        mailtoUrl: data.directMailtoUrl || clientMailto,
-        gmailWebUrl: data.gmailWebUrl || clientGmailWeb,
+        message: data.emailDelivered
+          ? '¡Mensaje enviado exitosamente a emmanuelarchi30@gmail.com y registrado en Supabase!'
+          : '¡Mensaje guardado en Supabase! Abriendo Gmail para envío directo a emmanuelarchi30@gmail.com...',
+        mailtoUrl: targetMailto,
+        gmailWebUrl: targetGmail,
       });
+
+      // Auto-open Gmail Web compose so the email is dispatched immediately
+      if (!data.emailDelivered && typeof window !== 'undefined') {
+        window.open(targetGmail, '_blank', 'noopener,noreferrer');
+      }
+
       setFormData({
         name: '',
         email: '',
@@ -122,6 +134,23 @@ export default function ContactSection({ profile }: ContactSectionProps) {
                   <span className="text-[11px] text-slate-500 block uppercase font-mono">Email oficial</span>
                   <a href={`mailto:${profile?.email || 'emmanuelarchi30@gmail.com'}`} className="hover:text-cyan-400 transition-colors">
                     {profile?.email || 'emmanuelarchi30@gmail.com'}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 text-sm text-slate-300">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+                  <WhatsAppIcon className="w-4 h-4 text-emerald-400" />
+                </div>
+                <div>
+                  <span className="text-[11px] text-slate-500 block uppercase font-mono">WhatsApp directo</span>
+                  <a
+                    href="https://wa.me/573233420309?text=Hola%20Emmanuel%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-emerald-400 transition-colors font-mono font-medium"
+                  >
+                    +57 323 342 0309
                   </a>
                 </div>
               </div>

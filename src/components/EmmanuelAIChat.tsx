@@ -24,7 +24,7 @@ export default function EmmanuelAIChat() {
   const [consentGiven, setConsentGiven] = useState(false);
   const [visitorId, setVisitorId] = useState('');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   // Initialize or load unique visitor ID from localStorage
   useEffect(() => {
@@ -47,12 +47,19 @@ export default function EmmanuelAIChat() {
   };
 
   const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTo({
+        top: messagesContainerRef.current.scrollHeight,
+        behavior: 'smooth',
+      });
+    }
   };
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages, loading]);
+    if (messages.length > 1 || loading) {
+      scrollToBottom();
+    }
+  }, [messages.length, loading]);
 
   const quickPrompts = [
     '¿Cuáles son los proyectos más destacados de Emmanuel?',
@@ -227,7 +234,10 @@ export default function EmmanuelAIChat() {
           </div>
 
           {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto max-h-[380px] sm:max-h-[420px] space-y-4 pr-1 scrollbar-thin">
+          <div
+            ref={messagesContainerRef}
+            className="flex-1 overflow-y-auto max-h-[380px] sm:max-h-[420px] space-y-4 pr-1 scrollbar-thin"
+          >
             {messages.map((msg) => {
               const isUser = msg.role === 'user';
               return (
@@ -278,8 +288,6 @@ export default function EmmanuelAIChat() {
                 <span>{errorMsg}</span>
               </div>
             )}
-
-            <div ref={messagesEndRef} />
           </div>
 
           {/* Quick Prompts Pills */}
