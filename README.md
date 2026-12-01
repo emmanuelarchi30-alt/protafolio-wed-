@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portafolio web
 
-## Getting Started
+Portafolio personal construido con Next.js, React, TypeScript, Tailwind CSS y Prisma. Incluye secciones de proyectos, habilidades y educación, un asistente de IA y un formulario de contacto.
 
-First, run the development server:
+## Requisitos
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js compatible con Next.js 16
+- npm
+- PostgreSQL para los datos persistentes
+
+## Configuración local
+
+1. Instala las dependencias:
+
+   ```bash
+   npm install
+   ```
+
+2. Copia `.env.example` a `.env` y completa las variables de entorno. No subas `.env` ni claves privadas al repositorio.
+
+3. Genera el cliente de Prisma:
+
+   ```bash
+   npx prisma generate
+   ```
+
+4. Inicia el servidor de desarrollo:
+
+   ```bash
+   npm run dev
+   ```
+
+Abre [http://localhost:3000](http://localhost:3000).
+
+## Variables de entorno
+
+| Variable | Uso |
+| --- | --- |
+| `DATABASE_URL` | Conexión de la aplicación a PostgreSQL |
+| `DIRECT_URL` | Conexión directa de Prisma a PostgreSQL |
+| `GEMINI_API_KEY` | Clave de Google Gemini para el asistente de IA |
+| `RESEND_API_KEY` | Opcional: envío de correo mediante Resend |
+| `EMAIL_USER` | Opcional: usuario para SMTP de Gmail |
+| `EMAIL_PASS` | Opcional: contraseña de aplicación para SMTP de Gmail |
+
+El envío SMTP también acepta `SMTP_USER`, `SMTP_PASS` o `GMAIL_APP_PASSWORD`. Si no se configura un proveedor de correo, el formulario conserva enlaces para abrir un mensaje en el cliente de correo.
+
+## Estructura
+
+```text
+prisma/                 Esquema y datos iniciales de Prisma
+public/                 Imágenes y recursos estáticos
+src/
+  app/                  Página principal, estilos y rutas de API
+  components/           Secciones y componentes de interfaz
+  lib/                  Cliente de Prisma
+  repositories/         Acceso a datos
+  schemas/              Validación de solicitudes
+  services/             Lógica de negocio e integraciones
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Rutas de API
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Ruta | Método | Descripción |
+| --- | --- | --- |
+| `/api/portfolio` | `GET` | Obtiene los datos del portafolio |
+| `/api/contact` | `POST` | Valida y procesa mensajes del formulario |
+| `/api/chat` | `POST` | Procesa mensajes del asistente de IA |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Comandos
 
-## Learn More
+```bash
+npm run dev       # Servidor local
+npm run lint      # Análisis estático con ESLint
+npm run build     # Compilación de producción
+npm run start     # Servidor de producción
+```
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La aplicación ofrece datos de portafolio de respaldo cuando la base de datos no está disponible. Las rutas de contacto y chat necesitan sus integraciones configuradas para completar todas sus funciones.
