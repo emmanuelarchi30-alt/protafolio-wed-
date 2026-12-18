@@ -2,8 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Emmanuel | Full Stack Engineer & AI Solutions Developer",
-  description: "Portafolio profesional de Emmanuel. Aplicaciones Full Stack, Next.js, PostgreSQL, Supabase y Emmanuel AI.",
+  title: "Emmanuel | Desarrollador de Software Full Stack",
+  description: "Portafolio profesional de Emmanuel: desarrollo Full Stack, aplicaciones web, AWS, bases de datos y soluciones digitales.",
+  icons: {
+    icon: '/emmanuel.jpg',
+    apple: '/emmanuel.jpg',
+  },
 };
 
 export default function RootLayout({

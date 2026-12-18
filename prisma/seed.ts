@@ -10,9 +10,9 @@ async function main() {
   const profile = await prisma.profile.create({
     data: {
       name: 'Emmanuel',
-      title: 'Full Stack Engineer & AI Developer',
-      headline: 'Construyendo experiencias digitales inmersivas y sistemas de IA escalables.',
-      bio: 'Desarrollador de software especializado en el ecosistema TypeScript, Next.js, PostgreSQL y arquitecturas de Inteligencia Artificial. Me enfoco en rendimiento, código limpio y diseño centrado en el usuario, combinando interfaces interactivas de vanguardia con backends sólidos y seguros.',
+      title: 'Desarrollador de Software Full Stack',
+      headline: 'Construyo soluciones web escalables, funcionales y listas para producción.',
+      bio: 'Desarrollador de software Full Stack formado en RIWI S.A.S, con experiencia en el ecosistema TypeScript, React, Next.js, Node.js y PostgreSQL. Trabajo con despliegues en AWS y entornos Linux, macOS y Windows. Me enfoco en código limpio, rendimiento, buenas prácticas y soluciones centradas en las necesidades del negocio.',
       email: 'emmanuelarchi30@gmail.com',
       location: 'Medellín, Colombia (Disponible Remoto)',
       avatarUrl: '/emmanuel.jpg',
@@ -47,7 +47,11 @@ async function main() {
     { name: 'Claude Vision & Computer Vision', category: 'AI & Data', level: 90, icon: 'sparkles', featured: true, order: 13 },
     { name: 'RAG & Context Grounding', category: 'AI & Data', level: 88, icon: 'brain', featured: true, order: 14 },
     { name: 'Docker & CI/CD', category: 'DevOps', level: 82, icon: 'box', featured: false, order: 15 },
-    { name: 'Vercel & Cloudflare', category: 'DevOps', level: 90, icon: 'cloud', featured: false, order: 16 }
+    { name: 'AWS: despliegue y servicios cloud', category: 'DevOps', level: 84, icon: 'cloud', featured: true, order: 16 },
+    { name: 'Vercel & Cloudflare', category: 'DevOps', level: 90, icon: 'cloud', featured: false, order: 17 },
+    { name: 'Linux', category: 'Entornos de trabajo', level: 88, icon: 'terminal', featured: true, order: 18 },
+    { name: 'macOS', category: 'Entornos de trabajo', level: 84, icon: 'monitor', featured: false, order: 19 },
+    { name: 'Windows', category: 'Entornos de trabajo', level: 90, icon: 'monitor', featured: false, order: 20 }
   ];
 
   await prisma.skill.createMany({
@@ -109,6 +113,19 @@ async function main() {
       featured: true,
       order: 4,
       status: 'completed'
+    },
+    {
+      title: 'Fundación Color Esperanza JVM - Plataforma Institucional',
+      slug: 'fundacion-color-esperanza-jvm',
+      description: 'Plataforma institucional para visibilizar la labor social de la Fundación Color Esperanza JVM en Candelaria, Atlántico, y conectar a la comunidad con sus programas y proyectos.',
+      longDescription: 'Sitio web institucional enfocado en nutrición infantil, educación, acompañamiento familiar y transparencia. Presenta los programas sociales, proyectos prioritarios, opciones de donación, voluntariado y canales de contacto de la fundación.',
+      coverImage: 'https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=1200&auto=format&fit=crop',
+      tags: ['Next.js', 'TypeScript', 'Responsive UI', 'Donaciones', 'Transparencia'],
+      demoUrl: 'https://fundacionesperanzajvm.page',
+      repoUrl: null,
+      featured: true,
+      order: 5,
+      status: 'completed'
     }
   ];
 
@@ -121,24 +138,34 @@ async function main() {
   await prisma.education.deleteMany();
   const educationData = [
     {
-      institution: 'Universidad / Instituto Tecnológico',
-      degree: 'Ingeniería de Software / Sistemas Computacionales',
-      fieldOfStudy: 'Ciencias de la Computación, Algoritmos y Arquitectura de Software',
-      startDate: '2020',
-      endDate: '2024',
+      institution: 'SENA',
+      degree: 'Técnico en Conservación de los Recursos Naturales',
+      fieldOfStudy: 'Formación técnica',
+      startDate: '2026',
+      endDate: '2026',
       current: false,
-      description: 'Especialización en desarrollo de software, diseño de bases de datos relacionales, estructuras de datos avanzadas e ingeniería web moderna.',
+      description: 'Formación técnica enfocada en la conservación, protección y manejo responsable de los recursos naturales.',
       order: 1
     },
     {
-      institution: 'Especialización Continua & Cloud/AI',
-      degree: 'Especialización en Inteligencia Artificial y LLMs',
-      fieldOfStudy: 'Large Language Models, Prompt Engineering & RAG',
-      startDate: '2023',
-      endDate: '2024',
+      institution: 'SENA',
+      degree: 'Tecnólogo en Prevención y Control Ambiental',
+      fieldOfStudy: 'Formación tecnológica',
+      startDate: '2026',
+      endDate: '2027',
       current: false,
-      description: 'Formación avanzada en integración de APIs de modelos generativos, vector embeddings y desarrollo de agentes contextuales con PostgreSQL.',
+      description: 'Formación tecnológica en prevención, seguimiento y control de impactos ambientales.',
       order: 2
+    },
+    {
+      institution: 'RIWI S.A.S',
+      degree: 'Desarrollador de Software Full Stack',
+      fieldOfStudy: 'Desarrollo web frontend, backend y despliegue de aplicaciones',
+      startDate: '2026',
+      endDate: '2027',
+      current: false,
+      description: 'Formación práctica en desarrollo de productos digitales, trabajo colaborativo, metodologías ágiles, bases de datos, APIs y despliegue de aplicaciones en la nube.',
+      order: 3
     }
   ];
 

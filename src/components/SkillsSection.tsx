@@ -36,7 +36,7 @@ export default function SkillsSection({ skillsByCategory }: SkillsSectionProps) 
           Habilidades & Tecnologías
         </h2>
         <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
-          Ecosistema moderno centrado en TypeScript, React 19, Next.js, bases de datos relacionales y modelos de IA generativa.
+          Conocimientos para desarrollar, integrar y desplegar productos digitales: frontend, backend, datos, cloud y entornos de trabajo.
         </p>
       </div>
 

@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
-import { Heart, ShieldCheck, Database, Bot } from 'lucide-react';
+import Image from 'next/image';
+import { ShieldCheck, Database, Bot } from 'lucide-react';
 import type { Profile } from '@prisma/client';
 
 interface FooterProps {
@@ -18,8 +18,14 @@ export default function Footer({ profile }: FooterProps) {
         {/* Brand & info */}
         <div>
           <div className="flex items-center justify-center md:justify-start gap-2 mb-2">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-indigo-500 flex items-center justify-center text-white font-bold text-sm">
-              E
+            <div className="relative w-7 h-7 rounded-full overflow-hidden border border-cyan-400/70 bg-slate-900">
+              <Image
+                src={profile?.avatarUrl || '/emmanuel.jpg'}
+                alt={profile?.name || 'Emmanuel'}
+                fill
+                sizes="28px"
+                className="object-cover object-center"
+              />
             </div>
             <span className="text-white font-bold tracking-tight text-base">
               {profile?.name || 'Emmanuel'}

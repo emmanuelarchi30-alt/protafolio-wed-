@@ -2,10 +2,8 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { Bot, ArrowRight, MapPin, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Bot, ArrowRight, MapPin, Code2, Database, Layers3, ShieldCheck } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '@/components/Icons';
-import ParticleText from '@/components/reactbits/ParticleText';
-import FolderFloat from '@/components/reactbits/FolderFloat';
 import type { Profile } from '@prisma/client';
 
 interface HeroSectionProps {
@@ -13,14 +11,6 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({ profile }: HeroSectionProps) {
-  const folderItems = [
-    { label: '⚡ TypeScript & Next.js 16', value: 'stack-ts' },
-    { label: '🐘 PostgreSQL & Supabase', value: 'stack-pg' },
-    { label: '🤖 Archie AI Asistente', value: 'stack-ai' },
-    { label: '📐 Clean Architecture & Prisma', value: 'stack-arch' },
-    { label: '🎨 WebGL & React Bits', value: 'stack-webgl' },
-  ];
-
   return (
     <section id="hero" className="relative min-h-screen pt-28 pb-16 flex flex-col justify-center items-center overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10 flex flex-col items-center text-center">
@@ -50,20 +40,11 @@ export default function HeroSection({ profile }: HeroSectionProps) {
           </div>
         </div>
 
-        {/* ParticleText Hero Title Component */}
-        <div className="w-full max-w-2xl h-36 sm:h-44 relative flex items-center justify-center my-2">
-          <ParticleText
-            text={profile?.name || 'Emmanuel'}
-            fontSize="clamp(3rem, 10vw, 5.5rem)"
-            fontWeight={900}
-            highlightColor="#00f2fe"
-            color="#f8fafc"
-            density={4}
-            particleSize={2.2}
-            pointerRepel={45}
-            repelRadius={130}
-            glow={true}
-          />
+        {/* Professional hero heading */}
+        <div className="w-full max-w-3xl my-2">
+          <h1 className="text-5xl sm:text-7xl font-extrabold tracking-tight text-white">
+            {profile?.name || 'Emmanuel'}
+          </h1>
         </div>
 
         {/* Subtitle / Headline */}
@@ -132,32 +113,26 @@ export default function HeroSection({ profile }: HeroSectionProps) {
           </a>
         </div>
 
-        {/* React Bits Component: FolderFloat for "Mis Archivos & Notas" */}
-        <div className="w-full flex flex-col items-center justify-center py-6">
-          <div className="text-xs font-mono uppercase tracking-wider text-cyan-400/80 mb-3 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Explora mis archivos interactivos (React Bits Physics)</span>
+        {/* Professional stack summary */}
+        <div className="w-full max-w-4xl pt-4">
+          <div className="flex items-center justify-center gap-2 text-xs uppercase tracking-[0.2em] text-slate-500 mb-4">
+            <span className="h-px w-8 bg-slate-700" />
+            <span>Stack principal</span>
+            <span className="h-px w-8 bg-slate-700" />
           </div>
-
-          <div className="relative pt-6 pb-2">
-            <FolderFloat
-              items={folderItems}
-              label="Archivos de Emmanuel"
-              sublabel="5 módulos clave"
-              trigger="hover"
-              physics={true}
-              drift={0.6}
-              folderColor="#0f172a"
-              frontColor="#1e293b"
-              paperColor="#f1f5f9"
-              itemColor="#0284c7"
-              itemTextColor="#ffffff"
-              labelColor="#38bdf8"
-              width={230}
-              height={150}
-              radius={14}
-              spread={180}
-            />
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {[
+              { label: 'Frontend', detail: 'React + Next.js', Icon: Code2 },
+              { label: 'Backend', detail: 'Node.js + APIs', Icon: Layers3 },
+              { label: 'Datos', detail: 'PostgreSQL + Prisma', Icon: Database },
+              { label: 'Calidad', detail: 'Arquitectura limpia', Icon: ShieldCheck },
+            ].map(({ label, detail, Icon }) => (
+              <div key={label} className="rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-4 text-left shadow-sm">
+                <Icon className="w-4 h-4 text-cyan-400 mb-3" />
+                <p className="text-sm font-semibold text-white">{label}</p>
+                <p className="text-[11px] text-slate-400 mt-1">{detail}</p>
+              </div>
+            ))}
           </div>
         </div>
 

@@ -20,7 +20,7 @@ export default function EducationSection({ education }: EducationSectionProps) {
           Educación & Formación
         </h2>
         <p className="text-slate-400 max-w-xl mx-auto text-sm sm:text-base">
-          Fundamentos sólidos en ingeniería de software, algoritmos, arquitectura de sistemas y especializaciones en Inteligencia Artificial.
+          Formación técnica, tecnológica y especializada para crear soluciones digitales con criterio, responsabilidad y enfoque profesional.
         </p>
       </div>
 
@@ -44,7 +44,9 @@ export default function EducationSection({ education }: EducationSectionProps) {
                 <div className="flex items-center gap-1.5 text-xs font-mono text-cyan-400/90 bg-cyan-950/60 px-2.5 py-1 rounded-md border border-cyan-800/40 w-fit">
                   <Calendar className="w-3 h-3" />
                   <span>
-                    {item.startDate} — {item.current ? 'Presente' : item.endDate || 'Finalizado'}
+                    {item.startDate === item.endDate
+                      ? item.startDate
+                      : `${item.startDate} — ${item.current ? 'Presente' : item.endDate || 'Actualidad'}`}
                   </span>
                 </div>
               </div>
